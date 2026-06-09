@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Campo à Tela | Consumo Consciente e Agroecologia</title>
+    <style>
+        /* Reset e Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f7f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Barra de Navegação */
+        header {
+            background-color: #2e6f40;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #f39c12;
+        }
+
+        /* Seção Hero (Apresentação) */
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(rgba(46, 111, 64, 0.85), rgba(46, 111, 64, 0.95)), url('https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Busca por CEP */
+        .search-container {
+            background: white;
+            padding: 8px;
+            border-radius: 50px;
+            display: inline-flex;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-container input {
+            border: none;
+            padding: 14px 20px;
+            font-size: 1rem;
+            border-radius: 50px;
+            flex-grow: 1;
+            outline: none;
+        }
+
+        .search-container button {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-container button:hover {
+            background-color: #d35400;
+        }
+
+        /* Resultados da Busca (Escondido por padrão) */
+        .results-section {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: none;
+        }
+
+        .results-section h3 {
+            color: #2e6f40;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .grid-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .producer-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 5px solid #2e6f40;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .producer-card h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .producer-card tag {
+            background: #e8f5e9;
+            color: #2e6f40;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .producer-card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0.8rem 0;
+        }
+
+        .btn-contact {
+            display: inline-block;
+            background: #2e6f40;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* Grid de Impacto Coletivo */
+        .impact-section {
+            max-width: 1000px;
+            margin: -40px auto 4rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .counter-card h3 {
+            font-size: 2.2rem;
+            color: #2e6f40;
+            margin-bottom: 0.5rem;
+        }
+
+        .counter-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Seção de Conscientização */
+        .content-section {
+            max-width: 900px;
+            margin: 0 auto 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .content-section h3 {
+            color: #2e6f40;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .info-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-box h4 {
+            color: #c0392b;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Formulário de Cadastro de Produtores */
+        .register-section {
+            background-color: #2e6f40;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .register-section h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .register-form {
+            max-width: 500px;
+            margin: 2rem auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .register-form input, .register-form select {
+            padding: 12px;
+            border-radius: 4px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .register-form button {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .register-form button:hover {
+            background: #d35400;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #1e2421;
+            color: #999;
+            text-align: center;
+            padding: 2.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            header { flex-direction: column; gap: 10px; text-align: center; }
+            nav a { margin: 0 10px; }
+            .hero h2 { font-size: 2rem; }
+            .search-container { flex-direction: column; border-radius: 10px; padding: 10px; gap: 10px; }
+            .search-container input { border: 1px solid #ddd; }
+            .search-container button { width: 100%; border-radius: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 onclick="window.scrollTo(0,0)">🌱 Do Campo à Tela</h1>
+        <nav>
+            <a href="#impacto">Nosso Impacto</a>
+            <a href="#consequencias">O Agro e o Meio Ambiente</a>
+            <a href="#cadastrar">Cadastrar Rede</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Alimente a Sustentabilidade, Não a Destruição</h2>
+        <p>Descubra feiras orgânicas, agroecológicas e cooperativas locais perto de você e ajude a combater o impacto devastador do agronegócio predatório.</p>
+        
+        <div class="search-container">
+            <input type="text" id="cepInput" placeholder="Digite seu CEP (Ex: 01001000)" maxlength="9">
+            <button type="button" onclick="buscarProdutores()">Buscar Redes</button>
+        </div>
+    </section>
+
+    <section class="results-section" id="resultsArea">
+        <h3 id="resultsTitle">Resultados encontrados para a sua região</h3>
+        <div class="grid-results" id="producersGrid">
+            </div>
+    </section>
+
+    <section class="impact-section" id="impacto">
+        <div class="counter-card">
+            <h3 id="agrotoxicoCounter">- 12.450 kg</h3>
+            <p>De veneno agrícola que deixou de contaminar solos e rios devido à nossa rede de consumo local.</p>
+        </div>
+        <div class="counter-card">
+            <h3 id="co2Counter">- 45,2 Toneladas</h3>
+            <p>De emissão de CO₂ poupadas ao priorizar a logística curta de alimentos da agricultura familiar.</p>
+        </div>
+        <div class="counter-card">
+            <h3>+ 382</h3>
+            <p>Famílias assentadas e pequenos produtores rurais fortalecidos financeiramente.</p>
+        </div>
+    </section>
+
+    <section class="content-section" id="consequencias">
+        <h3>As Consequências Ocultas do Agronegócio</h3>
+        
+        <div class="info-box">
+            <h4>⚠️ Destruição de Biomas (Cerrado e Amazônia)</h4>
+            <p>Grandes monoculturas de soja e áreas de pastagens para pecuária extensiva são as maiores causadoras de desmatamento no Brasil. A perda de vegetação nativa destrói habitats de milhares de espécies e altera o ciclo de chuvas em todo o continente.</p>
+        </div>
+
+        <div class="info-box">
+            <h4>💧 O Roubo e Contaminação da Água</h4>
+            <p>O agronegócio consome cerca de 70% de toda a água doce do país por meio de pivôs centrais gigantescos. Além do esgotamento de rios, o uso massivo de pesticidas penetra no solo, alcançando e envenenando os lençóis freáticos.</p>
+        </div>
+
+        <div class="info-box">
+            <h4>🚜 Perda de Soberania Alimentar</h4>
+            <p>O grande agro produz *commodities* para exportação (ração para animais fora do país), enquanto a **agricultura familiar** responde por cerca de 70% dos alimentos que realmente chegam à mesa dos brasileiros. Apoiar o produtor local é garantir comida de verdade.</p>
+        </div>
+    </section>
+
+    <section class="register-section" id="cadastrar">
+        <h3>É um produtor agroecológico ou organiza uma feira?</h3>
+        <p>Cadastre seu ponto de distribuição e apareça nas buscas de consumidores conscientes.</p>
+        
+        <form class="register-form" onsubmit="cadastrarPonto(event)">
+            <input type="text" placeholder="Nome da Feira ou Produtor" required>
+            <select required>
+                <option value="">Selecione o Tipo</option>
+                <option value="Feira Orgânica">Feira Orgânica</option>
+                <option value="Assentamento / Cooperativa">Assentamento / Cooperativa</option>
+                <option value="Produtor Autônomo">Produtor Autônomo</option>
+            </select>
+            <input type="text" placeholder="CEP de Atendimento" required>
+            <input type="text" placeholder="Link de Contato ou WhatsApp" required>
+            <button type="submit">Cadastrar Ponto</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <strong>Do Campo à Tela</strong> - Tecnologia a serviço da justiça socioambiental.</p>
+        <p style="margin-top: 5px; font-size: 0.8rem; color: #666;">Dados baseados nos relatórios do INPE, MapBiomas e Articulação Nacional de Agroecologia.</p>
+    </footer>
+
+    <script>
+        // Banco de dados simulado de produtores por região
+        const bancoProdutores = [
+            { nome: "Feira de Orgânicos da Central", tipo: "Feira Orgânica", desc: "Alimentos sem veneno diretamente de cooperativas da reforma agrária. Toda quarta e sábado.", contato: "#" },
+            { nome: "Cooperativa Terra Viva", tipo: "Assentamento / Cooperativa", desc: "Entrega de cestas agroecológicas semanais sob demanda na sua casa.", contato: "#" },
+            { nome: "Sítio São João - Agroecologia", tipo: "Produtor Autônomo", desc: "Produção local de hortaliças e PANCs livre de químicos e fertilizantes sintéticos.", contato: "#" }
+        ];
+
+        function buscarProdutores() {
+            const cep = document.getElementById('cepInput').value.trim();
+            const resultsArea = document.getElementById('resultsArea');
+            const producersGrid = document.getElementById('producersGrid');
+            
+            if (cep === "") {
+                alert("Por favor, digite um CEP para buscar.");
+                return;
+            }
+
+            // Limpa resultados anteriores
+            producersGrid.innerHTML = "";
+            
+            // Simula uma busca injetando os cards na tela
+            bancoProdutores.forEach(produtor => {
+                const card = document.createElement('div');
+                card.className = 'producer-card';
+                card.innerHTML = `
+                    <tag>${produtor.tipo}</tag>
+                    <h4 style="margin-top: 10px;">${produtor.nome}</h4>
+                    <p>${produtor.desc}</p>
+                    <a href="${produtor.contato}" class="btn-contact" onclick="acrescentarImpacto()">Ver Detalhes / Contato</a>
+                `;
+                producersGrid.appendChild(card);
+            });
+
+            // Torna a seção visível e rola até ela
+            resultsArea.style.display = 'block';
+            window.scrollTo({
+                top: resultsArea.offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+
+        // Simula uma atualização nos contadores de impacto quando o usuário apoia um produtor
+        function acrescentarImpacto() {
+            alert("Obrigado por escolher a agroecologia! Seu impacto positivo foi contabilizado na rede.");
+            document.getElementById('agrotoxicoCounter').innerText = "- 12.455 kg";
+            document.getElementById('co2Counter').innerText = "- 45,3 Toneladas";
+        }
+
+        function cadastrarPonto(event) {
+            event.preventDefault();
+            alert("Cadastro enviado com sucesso! Nossa equipe analisará as credenciais agroecológicas em até 48 horas.");
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
